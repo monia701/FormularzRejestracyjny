@@ -1,0 +1,85 @@
+﻿@model FormularzRejestracyjny.Models.RejestracjaModel
+
+@{
+    ViewData["Title"] = "Rejestracja";
+    var miasta = ViewBag.Miasta as List<string> ?? new List<string>();
+}
+
+<h2>Formularz rejestracyjny</h2>
+
+<form asp-action="Index" method="post" id="formularz">
+  
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div>
+        <label>Imię</label><br />
+        <input asp-for="Imie" />
+        <span asp-validation-for="Imie" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Nazwisko</label><br />
+        <input asp-for="Nazwisko" />
+        <span asp-validation-for="Nazwisko" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Email</label><br />
+        <input asp-for="Email" type="email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Hasło</label><br />
+        <input asp-for="Haslo" type="password" />
+        <span asp-validation-for="Haslo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Potwierdź hasło</label><br />
+        <input asp-for="PotwierdzHaslo" type="password" />
+        <span asp-validation-for="PotwierdzHaslo" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Telefon</label><br />
+        <input asp-for="Telefon" type="tel" />
+        <span asp-validation-for="Telefon" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Wiek</label><br />
+        <input asp-for="Wiek" type="number" min="10" max="80" />
+        <span asp-validation-for="Wiek" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Miasto</label><br />
+        <select asp-for="Miasto">
+            <option value="">-- wybierz --</option>
+            @foreach (var m in miasta)
+            {
+                <option value="@m">@m</option>
+            }
+        </select>
+        <span asp-validation-for="Miasto" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit">Zarejestruj</button>
+    <button type="button" id="wyczysc">Wyczyść</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("wyczysc").addEventListener("click", function () {
+            document.getElementById("formularz").reset();
+
+            document.querySelectorAll(".text-danger")
+                .forEach(e => e.textContent = "");
+        });
+    </script>
+}

@@ -1,0 +1,20 @@
+﻿@model FormularzRejestracyjny.Models.RejestracjaModel
+
+@{
+    ViewData["Title"] = "Sukces";
+}
+
+<h2 style="color: green;">Rejestracja zakończona pomyślnie!</h2>
+
+<p><b>Imię:</b> @Model.Imie</p>
+<p><b>Nazwisko:</b> @Model.Nazwisko</p>
+<p><b>Email:</b> @Model.Email</p>
+<p><b>Telefon:</b> @Model.Telefon</p>
+<p><b>Wiek:</b> @Model.Wiek</p>
+<p><b>Miasto:</b> @Model.Miasto</p>
+
+<br />
+
+<a asp-controller="Rejestracja" asp-action="Index">
+    ← Wróć do formularza
+</a>
